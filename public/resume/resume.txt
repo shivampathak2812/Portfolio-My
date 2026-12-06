@@ -3,7 +3,7 @@ Mumbai, Maharashtra, India
 +91-8755105612 | pathakshivam3738@gmail.com
 linkedin.com/in/shivam-pathak-9a76ba246 | github.com/shivampathak2812 | Portfolio
 Professional Summary
-Entry-level Data Scientist and Data & AI Engineer with 1+ year of hands-on experience in Python, SQL, Machine
+Entry-level Data Scientist and Data & AI Engineer with 1 year of hands-on experience in Python, SQL, Machine
 Learning, Generative AI, LLMs, RAG, FastAPI, and PostgreSQL. Experienced in data analysis, EDA, AI
 applications, REST APIs, and data pipelines. Collaborative team player and strong problem-solver.
 Education
@@ -27,7 +27,7 @@ for data preprocessing, EDA, and predictive modeling.
 • Perform data cleaning, SQL analysis, and evaluation of ML workflows on real-world datasets; collaborate with
 cross-functional teams on AI/ML projects.
 Northcorp Software
-AI Engineer Intern Jan 2026 – June 2026
+AI Engineer Intern Dec 2025 – June 2026
 • Developed AI-powered REST APIs using FastAPI, PostgreSQL, and SQLAlchemy for resume generation,
 skill gap analysis, and cover letter automation.
 • Built LLM-based features using Google Gemini API and RAG pipelines; contributed to Docker deployment
