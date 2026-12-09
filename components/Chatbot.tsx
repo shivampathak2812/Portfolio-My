@@ -84,8 +84,8 @@ export default function Chatbot() {
       content: "Hi, I’m Avix — Shivam's AI Assistant.\nAsk me about projects, technologies, AI engineering, or experience.",
       actions: [
         { label: "Summarize Shivam in 30s ⏱️", type: "prompt", target: "Give me a concise 30-second summary of Shivam Pathak, covering his professional background, AI and data engineering skills, key projects, and experience. Reply directly in this chat." },
-        { label: "Show AI Projects 🧭", type: "scroll", target: "#projects" },
-        { label: "Explain Technical Skills ⚡", type: "scroll", target: "#skills" },
+        { label: "Show AI Projects 🧭", type: "prompt", target: "Show me all of Shivam Pathak’s AI and data engineering projects. Explain each project briefly, including its purpose, technologies used, and key contribution. Reply directly in this chat." },
+        { label: "Explain Technical Skills ⚡", type: "prompt", target: "Explain Shivam Pathak’s technical skills directly in this chat. Organize them by programming languages, AI and machine learning, data engineering, databases, frameworks, and tools, and briefly explain his practical experience with each." },
         { label: "Download Resume 📄", type: "download", target: "/resume/Resume_Shivam.pdf" }
       ]
     }
