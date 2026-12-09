@@ -24,7 +24,7 @@ interface Message {
   actions?: ChatAction[];
 }
 
-const BACKEND_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || "").trim().replace(/\/+$/, "");
+const BACKEND_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || "https://avix-backend-4i3b.onrender.com").trim().replace(/\/+$/, "");
 
 interface SpeechRecognitionResult {
   transcript: string;
@@ -160,7 +160,8 @@ export default function Chatbot() {
     const checkHealth = async () => {
       try {
         const controller = new AbortController();
-        const id = setTimeout(() => controller.abort(), 3000);
+        // Render free services can take 50+ seconds to wake after inactivity.
+        const id = setTimeout(() => controller.abort(), 65000);
         const response = await fetch(`${BACKEND_URL}/health`, { signal: controller.signal });
         clearTimeout(id);
         if (active) {
@@ -526,7 +527,7 @@ export default function Chatbot() {
         let response: Response | null = null;
         let lastError: Error | null = null;
         // Backend already known to be down: try once, then answer locally instead of waiting through every retry
-        const maxRetries = backendStatus === "offline" ? 1 : 3;
+        const maxRetries = 3;
         const initialDelay = 1000;
 
         for (let attempt = 0; attempt < maxRetries; attempt++) {
