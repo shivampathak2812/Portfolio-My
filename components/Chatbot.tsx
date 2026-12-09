@@ -83,7 +83,7 @@ export default function Chatbot() {
       role: "assistant",
       content: "Hi, I’m Avix — Shivam's AI Assistant.\nAsk me about projects, technologies, AI engineering, or experience.",
       actions: [
-        { label: "Summarize Shivam in 30s ⏱️", type: "scroll", target: "trigger:summary" },
+        { label: "Summarize Shivam in 30s ⏱️", type: "prompt", target: "Give me a concise 30-second summary of Shivam Pathak, covering his professional background, AI and data engineering skills, key projects, and experience. Reply directly in this chat." },
         { label: "Show AI Projects 🧭", type: "scroll", target: "#projects" },
         { label: "Explain Technical Skills ⚡", type: "scroll", target: "#skills" },
         { label: "Download Resume 📄", type: "download", target: "/resume/Resume_Shivam.pdf" }
@@ -332,14 +332,10 @@ export default function Chatbot() {
     } else if (action.type === "link") {
       // Open GitHub linkage in new tab
       window.open(action.target, "_blank", "noopener,noreferrer");
+    } else if (action.type === "prompt") {
+      // Send a suggested question to Avix and show the answer in the chat.
+      void handleSendMessageRef.current(action.target);
     } else if (action.type === "scroll") {
-      // Special trigger: Summary scrolling triggers 30s summary logic
-      if (action.target === "trigger:summary") {
-        // Highlight about first
-        highlightAndScrollSection("#about");
-        return;
-      }
-
       highlightAndScrollSection(action.target);
     }
   };
