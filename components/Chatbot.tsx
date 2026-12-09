@@ -24,7 +24,7 @@ interface Message {
   actions?: ChatAction[];
 }
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "https://your-backend-name.onrender.com";
+const BACKEND_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || "").trim().replace(/\/+$/, "");
 
 interface SpeechRecognitionResult {
   transcript: string;
