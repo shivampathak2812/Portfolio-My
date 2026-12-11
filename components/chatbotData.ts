@@ -2,7 +2,7 @@
 
 export interface ChatAction {
   label: string;
-  type: "scroll" | "download" | "link" | "view";
+  type: "scroll" | "download" | "link" | "view" | "prompt";
   target: string;
 }
 

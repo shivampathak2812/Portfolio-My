@@ -336,6 +336,13 @@ export default function Chatbot() {
       // Send a suggested question to Avix and show the answer in the chat.
       void handleSendMessageRef.current(action.target);
     } else if (action.type === "scroll") {
+      // Older replies still send "trigger:summary"; it is not a valid CSS
+      // selector, so scroll to the About section instead.
+      if (action.target === "trigger:summary") {
+        highlightAndScrollSection("#about");
+        return;
+      }
+
       highlightAndScrollSection(action.target);
     }
   };
@@ -913,6 +920,7 @@ export default function Chatbot() {
                             {act.type === "download" && <Download className="w-2 h-2 text-white/50" />}
                             {act.type === "link" && <ExternalLink className="w-2 h-2 text-white/50" />}
                             {act.type === "scroll" && <ChevronRight className="w-2 h-2 text-white/50" />}
+                            {act.type === "prompt" && <ChevronRight className="w-2 h-2 text-white/50" />}
                           </button>
                         ))}
                       </div>
